@@ -93,21 +93,11 @@
             "name": "NOVA - Agentic AI System",
             "tagline": "Multi-Agent AI Workflow System",
             "description": "Designed a multi-agent AI system (CrewAI, 60+ tools) for autonomous task planning with a RAG pipeline (FAISS) for semantic retrieval and contextual memory. Packaged as a cross-platform desktop app via Electron with Firebase auth and real-time data sync.",
-            "image": "projects/SmartShelf_panel.png",
+            "image": "projects/Nova.png",
             "tech": ["FastAPI", "CrewAI", "FAISS", "Firebase", "Electron", "LLMs"],
             "status": "In Development",
             "github": "https://github.com/ParthDhengle/crew-ai-trial",
-            "live_link": ""
-        },
-        {
-            "name": "ClipHub - Media Platform",
-            "tagline": "Full-Stack Media Platform for Creators",
-            "description": "An end-to-end media platform enabling creators to upload, stream, and organize short video and music content with leaderboards and challenges.",
-            "image": "projects/ClipHub_panel.png",
-            "tech": ["Next.js", "FastAPI", "Firebase", "Cloudinary"],
-            "status": "Live",
-            "github": "https://github.com/ParthDhengle/Clip-Hub",
-            "live_link": "https://www.cliphub.in/"
+            "live_link": "https://novaagent-by-parth.vercel.app/"
         },
         {
             "name": "GradeX - AI Coding Platform",

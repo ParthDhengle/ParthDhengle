@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -162,4 +164,11 @@
 
 .liquid-glow {
   animation: liquid-glow 4s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Share Tech", sans-serif;
+  }
 }

@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { techStackSection } from "@/data/tech_stack"
-
+import { StarsBackground } from "@/components/animate-ui/backgrounds/stars"
 
 type HeroSectionProps = {
   headline: string
@@ -40,7 +40,7 @@ export default function HeroSection({
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#f8f8fa] text-[#17171b] pt-20 ">
-
+      
       {/* Background texture */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.035]"
@@ -54,6 +54,7 @@ export default function HeroSection({
         id="home"
         className="relative z-10 mx-auto max-w-[1440px] px-5 pb-8 pt-8 sm:px-10 lg:px-16"
       >
+
         
       <motion.div
         initial={{ opacity: 0, y: 25 }}
@@ -64,9 +65,15 @@ export default function HeroSection({
           bg-gradient-to-br from-[#f0f0f3] via-[#e9e9ed] to-[#d2d3d9]
           sm:min-h-[590px] lg:min-h-[610px]"
       >
+        <StarsBackground
+              aria-hidden="true"
+              starColor="#17171b"
+              speed={40}
+              className="absolute inset-0 z-[-10] opacity-70"
+            />
           {/* Content */}
           <div className="relative z-20 flex h-full min-h-[570px] flex-col justify-center px-7 py-12 sm:px-12 lg:min-h-[610px] lg:w-[58%] lg:px-20">
-
+            
             {/* Heading */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -286,7 +293,7 @@ export default function HeroSection({
         </a>
 
         <a
-          href="https://www.linkedin.com/"
+          href="https://www.linkedin.com/in/parth-dhengle/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"

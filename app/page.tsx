@@ -11,7 +11,7 @@ import data from "@/data/info.json"
 
 export default function Home() {
   return (
-    <main className="font-sans min-h-screen bg-background relative">
+    <main className="min-h-screen bg-background relative">
       <AnimatedBackground />
       <Navbar />
       <HeroSection headline={data.Professional_headline} subHeadline={data.Sub_heading} />

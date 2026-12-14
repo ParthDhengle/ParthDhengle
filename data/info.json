@@ -8,94 +8,112 @@
         ],
     
     "skills": [
-    {
-        "title": "Programming Languages",
-        "icon": "code",
-        "content": [
-        "Python",
-        "SQL",
-        "JavaScript"
-        ]
-    },
-    {
-        "title": "AI / ML & LLMs",
-        "icon": "cpu",
-        "content": [
-        "Machine Learning",
-        "Transformers",
-        "CNN",
-        "RAG",
-        "LangChain",
-        "LangGraph",
-        "Agentic AI",
-        "MLflow",
-        "Vector Databases (Qdrant)"
-        ]
-    },
-    {
-        "title": "Backend & Databases",
-        "icon": "database",
-        "content": [
-        "FastAPI",
-        "REST APIs",
-        "PostgreSQL",
-        "MongoDB",
-        "Microservices",
-        "Asynchronous Programming"
-        ]
-    },
-    {
-        "title": "Data Engineering",
-        "icon": "server",
-        "content": [
-        "ETL / ELT Pipelines (Prefect)",
-        "Data Modeling",
-        "Data Quality & Drift Monitoring (Evidently)",
-        "BigQuery"
-        ]
-    },
-    {
-        "title": "MLOps & DevOps",
-        "icon": "activity",
-        "content": [
-        "MLflow",
-        "Evidently",
-        "Docker",
-        "Git",
-        "GitHub Actions (CI/CD)"
-        ]
-    },
-    {
-        "title": "Cloud & Infrastructure",
-        "icon": "cloud",
-        "content": [
-        "AWS EC2",
-        "AWS RDS",
-        "AWS ECS",
-        "AWS ECR"
-        ]
-    }
+        {
+            "title": "Programming Languages",
+            "icon": "code",
+            "content": [
+                "Python",
+                "SQL",
+                "JavaScript",
+                "C++"
+            ]
+        },
+        {
+            "title": "AI / ML & Generative AI",
+            "icon": "cpu",
+            "content": [
+                "Machine Learning",
+                "Deep Learning",
+                "Transformers",
+                "CNNs",
+                "RAG",
+                "Agentic AI",
+                "MCP"
+            ]
+        },
+        {
+            "title": "Frameworks & Libraries",
+            "icon": "layers",
+            "content": [
+                "FastAPI",
+                "Next.js",
+                "LangChain",
+                "LangGraph"
+            ]
+        },
+        {
+            "title": "Databases",
+            "icon": "database",
+            "content": [
+                "PostgreSQL",
+                "MongoDB",
+                "Qdrant (Vector Database)"
+            ]
+        },
+        {
+            "title": "Core Concepts",
+            "icon": "server",
+            "content": [
+                "OOP",
+                "DSA",
+                "REST APIs",
+                "Distributed Systems",
+                "Backend Development"
+            ]
+        },
+        {
+            "title": "Tools & Cloud",
+            "icon": "cloud",
+            "content": [
+                "Docker",
+                "Git",
+                "GitHub Actions - CI/CD (Basics)",
+                "AWS",
+                "MLflow",
+                "LangSmith"
+            ]
+        }
     ],
 
 
     "projects": [
         {
-            "name": "SmartShelf - MLOps Platform",
-            "tagline": "End-to-End Demand Forecasting & Inventory Optimizer",
-            "description": "Architected a 3-model chained MLOps pipeline (Demand Forecasting → Price Optimisation → Inventory EOQ) achieving 85%+ forecast accuracy with 35+ engineered features. Designed a dual-layer data architecture: PostgreSQL (OLTP) for transactional data and BigQuery (OLAP) for analytics. Automated weekly retraining via Prefect with full model versioning in MLflow Registry. Deployed a FastAPI serving layer with Prometheus + Grafana monitoring, containerised via Docker with CI/CD on GitHub Actions.",
+            "name": "SmartShelf - ML and MLOps Platform",
+            "tagline": "Demand Forecasting & Dynamic Pricing Platform",
+            "description": "Developed a retail inventory management platform using demand forecasting and competitor price analysis to support inventory and pricing decisions. Built a chained ML pipeline using XGBoost and LightGBM, backed by PostgreSQL for data storage, FastAPI for prediction serving, MLflow for experiment tracking, Evidently for monitoring, and Prefect for scheduled retraining. Containerized the application using Docker with CI/CD via GitHub Actions.",
             "image": "projects/SmartShelf_panel.png",
-            "tech": ["XGBoost", "LightGBM", "FastAPI", "Prefect", "MLflow", "PostgreSQL", "BigQuery", "Docker", "Prometheus", "Grafana"],
+            "tech": [
+                "XGBoost",
+                "LightGBM",
+                "PostgreSQL",
+                "FastAPI",
+                "MLflow",
+                "Prefect",
+                "Evidently",
+                "Docker",
+                "GitHub Actions"
+            ],
             "status": "Completed",
             "github": "https://github.com/ParthDhengle",
             "live_link": ""
         },
         {
-            "name": "NOVA - Agentic AI System",
-            "tagline": "Multi-Agent AI Workflow System",
-            "description": "Designed a multi-agent AI system (CrewAI, 60+ tools) for autonomous task planning with a RAG pipeline (FAISS) for semantic retrieval and contextual memory. Packaged as a cross-platform desktop app via Electron with Firebase auth and real-time data sync.",
+            "name": "NOVA - Multi-Agent Workflow Platform",
+            "tagline": "Supervisor-Routed Agentic AI Assistant",
+            "description": "Built a multi-agent AI assistant platform that resolves complex tasks through supervisor-routed workflows, lightweight intent parsing, agentic RAG, and persistent memory. Designed a LangGraph supervisor-worker architecture with Qdrant vector retrieval, MCP tool calling with human-in-the-loop approvals, and PostgreSQL for state checkpointing and long-term memory. Containerized the FastAPI backend with Docker (tested on AWS ECS) and deployed the full-stack Next.js and API services on Vercel backed by Neon PostgreSQL.",
             "image": "projects/Nova.png",
-            "tech": ["FastAPI", "CrewAI", "FAISS", "Firebase", "Electron", "LLMs"],
-            "status": "In Development",
+            "tech": [
+                "Python",
+                "FastAPI",
+                "LangGraph",
+                "MCP",
+                "RAG",
+                "Qdrant",
+                "PostgreSQL",
+                "Next.js",
+                "Docker"
+            ],
+            "status": "Completed",
             "github": "https://github.com/ParthDhengle/crew-ai-trial",
             "live_link": "https://novaagent-by-parth.vercel.app/"
         },

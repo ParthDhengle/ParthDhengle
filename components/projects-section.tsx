@@ -127,66 +127,78 @@ function ProjectCard({
               </Button>
             </DialogTrigger>
 
-            <DialogContent className="max-h-[90vh] w-[95vw] overflow-y-auto rounded-2xl border-black/10 bg-[#f8f8fa] sm:max-w-[850px]">
-              <DialogHeader>
+            <DialogContent
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              onTouchMove={(e) => e.stopPropagation()}
+              className="flex max-h-[88vh] w-[95vw] flex-col overflow-hidden rounded-2xl border-black/10 bg-[#f8f8fa] p-0 sm:max-w-[850px]"
+            >
+              <DialogHeader className="shrink-0 border-b border-black/[0.08] px-6 pb-4 pt-6">
                 <DialogTitle className="text-xl font-bold">
                   {project.name}
                 </DialogTitle>
                 <DialogDescription>{project.tagline}</DialogDescription>
               </DialogHeader>
 
-              <div className="relative my-3 h-[200px] overflow-hidden rounded-xl bg-[#e9e9ed] sm:h-[320px]">
-                <Image
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.name}
-                  fill
-                  sizes="90vw"
-                  className="object-cover"
-                />
-              </div>
+              <div
+                data-lenis-prevent
+                className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-6 py-5"
+              >
+                <div className="relative h-[200px] overflow-hidden rounded-xl bg-[#e9e9ed] sm:h-[320px]">
+                  <Image
+                    src={project.image || "/placeholder.svg"}
+                    alt={project.name}
+                    fill
+                    sizes="90vw"
+                    className="object-cover"
+                  />
+                </div>
 
-              <p className="text-sm leading-7 text-gray-600">
-                {project.description}
-              </p>
+                <p className="text-sm leading-7 text-gray-600">
+                  {project.description}
+                </p>
 
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-gray-700"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-3 flex flex-wrap justify-end gap-2">
-                {project.github && (
-                  <Button variant="outline" size="sm" asChild>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-gray-700"
                     >
-                      <Github className="mr-2 h-4 w-4" />
-                      GitHub
-                    </a>
-                  </Button>
-                )}
-
-                {project.live_link && (
-                  <Button size="sm" asChild>
-                    <a
-                      href={project.live_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Live Demo
-                    </a>
-                  </Button>
-                )}
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
+
+              {(project.github || project.live_link) && (
+                <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-black/[0.08] bg-[#f8f8fa] px-6 py-4">
+                  {project.github && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Github className="mr-2 h-4 w-4" />
+                        GitHub
+                      </a>
+                    </Button>
+                  )}
+
+                  {project.live_link && (
+                    <Button size="sm" asChild>
+                      <a
+                        href={project.live_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              )}
             </DialogContent>
           </Dialog>
 

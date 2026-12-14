@@ -8,7 +8,13 @@ import {
   useMotionTemplate,
   useMotionValue,
 } from "framer-motion"
-import { ArrowUpRight, Bot, Brain, Download, Server } from "lucide-react"
+import {
+  ArrowUpRight,
+  BookOpen,
+  Download,
+  GraduationCap,
+  School,
+} from "lucide-react"
 
 type AboutSectionProps = {
   about_me: string[]
@@ -20,21 +26,27 @@ const expertise = [
   { value: "5+", label: "AI Systems Built" },
 ]
 
-const focus = [
+const education = [
   {
-    icon: Brain,
-    title: "GenAI & RAG",
-    text: "Retrieval pipelines, vector search and LLM apps that give reliable answers.",
+    icon: GraduationCap,
+    degree: "B.Tech in Artificial Intelligence & Data Science",
+    institution: "AISSMS Institute of Information Technology, Pune",
+    period: "2023 – 2027",
+    score: "CGPA: 8.62 / 10.0",
   },
   {
-    icon: Server,
-    title: "Backend & APIs",
-    text: "Python and FastAPI services designed to be clean, fast and maintainable.",
+    icon: BookOpen,
+    degree: "Higher Secondary Certificate (Class XII)",
+    institution: "Lokmanya Tilak Mahavidyalaya, Wani, Maharashtra",
+    period: "2022 – 2023",
+    score: "84.17%",
   },
   {
-    icon: Bot,
-    title: "Multi-agent AI",
-    text: "Agent workflows with LangGraph that plan, use tools and get work done.",
+    icon: School,
+    degree: "Secondary School Certificate (Class X)",
+    institution: "Lions English Medium High School, Wani, Maharashtra",
+    period: "2020 – 2021",
+    score: "90.40%",
   },
 ]
 
@@ -55,7 +67,6 @@ function StatItem({ value, label }: { value: string; label: string }) {
     if (timerRef.current) clearInterval(timerRef.current)
   }
 
-  // Smooth count from 0 to the value (used when scrolled into view)
   const countUp = () => {
     stop()
     controlsRef.current = animate(0, target, {
@@ -65,7 +76,6 @@ function StatItem({ value, label }: { value: string; label: string }) {
     })
   }
 
-  // Rapid random flicker, then settle on the real value (used on hover)
   const flicker = () => {
     stop()
     const digits = String(target).length
@@ -113,58 +123,32 @@ function StatItem({ value, label }: { value: string; label: string }) {
   )
 }
 
-function CountUp({ value }: { value: string }) {
-  const match = value.match(/^(\d+)(.*)$/)
-  const target = match ? parseInt(match[1], 10) : 0
-  const suffix = match ? match[2] : ""
-
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true })
-  const [display, setDisplay] = useState(0)
-
-  useEffect(() => {
-    if (!inView || !match) return
-    const controls = animate(0, target, {
-      duration: 1.4,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    })
-    return () => controls.stop()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, target])
-
-  if (!match) return <span ref={ref}>{value}</span>
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {display}
-      {suffix}
-    </span>
-  )
-}
-
-function FocusCard({
+function EducationRow({
   icon: Icon,
-  title,
-  text,
+  degree,
+  institution,
+  period,
+  score,
   index,
 }: {
   icon: React.ComponentType<{ className?: string }>
-  title: string
-  text: string
+  degree: string
+  institution: string
+  period: string
+  score: string
   index: number
 }) {
   const mouseX = useMotionValue(-200)
   const mouseY = useMotionValue(-200)
-  const spotlight = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(23,23,27,0.07), transparent 70%)`
+  const spotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(23,23,27,0.07), transparent 70%)`
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-      whileHover={{ y: -4 }}
+      transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
+      whileHover={{ x: 4 }}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect()
         mouseX.set(e.clientX - rect.left)
@@ -174,7 +158,7 @@ function FocusCard({
         mouseX.set(-200)
         mouseY.set(-200)
       }}
-      className="group relative overflow-hidden rounded-2xl border border-black/[0.09] bg-white/55 p-5 backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-300 hover:border-black/20 hover:bg-white/80 hover:shadow-[0_14px_38px_rgba(0,0,0,0.08)]"
+      className="group relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl border border-black/[0.09] bg-white/55 px-5 py-4 backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-300 hover:border-black/20 hover:bg-white/85 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] sm:flex-row sm:items-center sm:gap-4"
     >
       <motion.div
         aria-hidden="true"
@@ -182,14 +166,27 @@ function FocusCard({
         style={{ background: spotlight }}
       />
 
-      <div className="relative">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#17171b] text-white shadow-lg transition-transform duration-300 group-hover:-rotate-6">
+      {/* Left: Icon + Degree & Institution */}
+      <div className="relative flex items-center gap-3.5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#17171b] text-white shadow-md transition-transform duration-300 group-hover:-rotate-6">
           <Icon className="h-[18px] w-[18px]" />
         </div>
-        <h3 className="mt-4 text-base font-bold tracking-tight">{title}</h3>
-        <p className="mt-1.5 text-xs leading-5 text-gray-500 sm:text-[13px]">
-          {text}
-        </p>
+        <div>
+          <h3 className="text-sm font-bold tracking-tight text-[#17171b] sm:text-[15px]">
+            {degree}
+          </h3>
+          <p className="mt-0.5 text-xs text-gray-500 sm:text-[13px]">
+            {institution}
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Period & Score */}
+      <div className="relative flex items-center gap-2 pl-[54px] sm:shrink-0 sm:flex-col sm:items-end sm:gap-1 sm:pl-0">
+        <span className="rounded-md bg-[#17171b]/[0.07] px-2.5 py-0.5 text-xs font-semibold text-[#17171b]">
+          {score}
+        </span>
+        <span className="text-[11px] font-medium text-gray-500">{period}</span>
       </div>
     </motion.div>
   )
@@ -201,7 +198,7 @@ export default function AboutSection({ about_me }: AboutSectionProps) {
       id="about"
       className="relative overflow-hidden bg-[#f8f8fa] text-[#17171b]"
     >
-      {/* Same subtle background texture as the other sections */}
+      {/* Subtle background texture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-[0.035]"
@@ -253,33 +250,31 @@ export default function AboutSection({ about_me }: AboutSectionProps) {
             </div>
           </motion.div>
 
-          {/* ───────── Right: story + focus cards ───────── */}
+          {/* ───────── Right: intro paragraph + horizontal education list ───────── */}
           <div className="flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-[680px] space-y-4"
-            >
-              {about_me.map((item, index) => (
-                <p
-                  key={index}
-                  className={
-                    index === 0
-                      ? "text-base leading-8 text-[#17171b]/80 sm:text-lg"
-                      : "text-sm leading-7 text-gray-600 sm:text-[15px]"
-                  }
-                >
-                  {item}
-                </p>
-              ))}
-            </motion.div>
+            {about_me[0] && (
+              <motion.p
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-[680px] text-base leading-8 text-[#17171b]/80 sm:text-lg"
+              >
+                {about_me[0]}
+              </motion.p>
+            )}
 
-            <div className="mt-9 grid gap-3 sm:grid-cols-3 sm:gap-4">
-              {focus.map((item, i) => (
-                <FocusCard key={item.title} {...item} index={i} />
-              ))}
+            <div className="mt-8">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[2.5px] text-gray-500">
+                <span className="mr-1.5 text-black">//</span>
+                Education
+              </p>
+
+              <div className="flex flex-col gap-3">
+                {education.map((item, i) => (
+                  <EducationRow key={item.degree} {...item} index={i} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -123,7 +123,7 @@
             "description": "Real-time multiplayer coding platform with ELO matchmaking, LLM-driven problem generation via OpenRouter, and sandboxed code execution on Docker + AWS EC2.",
             "image": "projects/GradeX_panel.png",
             "tech": ["Next.js", "Node.js", "AWS EC2", "OpenRouter", "Docker"],
-            "status": "Live",
+            "status": "Completed",
             "github": "https://github.com/ParthDhengle",
             "live_link": ""
         }

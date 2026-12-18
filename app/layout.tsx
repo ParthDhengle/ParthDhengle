@@ -62,6 +62,12 @@ export const metadata: Metadata = {
     "Pune",
     "India",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+  },
 
   authors: [
     {
